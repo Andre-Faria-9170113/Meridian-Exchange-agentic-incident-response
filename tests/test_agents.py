@@ -7,6 +7,7 @@ import asyncio
 import json
 from pathlib import Path
 
+import pytest
 from pydantic_ai.messages import ModelRequest, ModelResponse, RetryPromptPart, ToolCallPart, ToolReturnPart, UserPromptPart
 from pydantic_ai.models.function import FunctionModel
 
@@ -66,7 +67,7 @@ class Script:
             if len(done) == 1 or (self.triage_repeats and len(done) == 2):
                 return call("tickets_search_issues", {"max_results": 10})
             issues = done[1][1]["issues"]
-            incident = next(i["key"] for i in issues if i["project"] == "MRX" and i.get("component") == "order-gateway")
+            incident = next((i["key"] for i in issues if i["project"] == "MRX" and i.get("component") == "order-gateway"), None)
             related = [i["key"] for i in issues if i["key"] != incident and "acknowledg" in i["summary"].lower()]
             # what gpt-4.1-mini did once: name the instance with the memory alert as the component
             component = "order-gateway-1" if self.instance_as_component and not retried(messages) else "order-gateway"
@@ -83,6 +84,17 @@ class Script:
                 return answer(info, {"component": "order-gateway", "cause_kind": "no_fault", "cause": "looks fine",
                                      "evidence": refs, "proposal": {"action": "none", "reason": "no fault"}})
             latest = done[0][1]["readings"][-1]["instances"]
+            if not any(values["memory_pct"] > 90 for values in latest.values()):
+                # the change branch: list the changes, search the logs for the active change id, then roll it back
+                read = dict(done)
+                if "recent_changes" not in read:
+                    return call("recent_changes", {})
+                change = next(c["change_id"] for c in read["recent_changes"]["changes"] if c["active"])
+                if "read_logs" not in read:
+                    return call("read_logs", {"contains": change})
+                return answer(info, {"component": "order-gateway", "cause_kind": "change", "change_id": change,
+                                     "cause": f"{change} rejects orders (log line)", "evidence": refs,
+                                     "proposal": {"action": "rollback_change", "target": change, "reason": "a log line names it"}})
             hot = next(name for name, values in latest.items() if values["memory_pct"] > 90)
             if self.wrong_target and not prompted(messages, "Do not propose these again"):
                 hot = next(name for name in latest if name != hot)  # a cold instance: fresh evidence will refuse it
@@ -293,3 +305,15 @@ def test_triage_must_name_a_component_not_an_instance(tmp_path):
     assert state["plan"]["correlation"]["component"] == "order-gateway"
     assert "order-gateway-1 is an instance: use its component, order-gateway" in json.dumps(state["model_messages"]["triage"])
     assert "limited_calls" not in state  # the investigator's scope was the component: nothing refused
+
+
+@pytest.mark.parametrize("coordination", ["orchestrator", "pipeline"])
+def test_two_faults_get_two_actions_in_sequence_through_the_correction(tmp_path, coordination):
+    """The restart fixes the leak but not the change's errors, so recovery is not verified; the one correction finds
+    the change in the logs and rolls it back. Each action has its own approval and idempotency key, applied once."""
+    report, state, effects = execute(tmp_path, Script(), case="two-faults", coordination=coordination)
+    assert report["status"] == "recovered" and report["summary"].startswith("First attempt (not_recovered)")
+    assert [(e["action"], e["target"], e["confirmation_ref"]) for e in effects] == [
+        ("restart_instance", "order-gateway-2", "APR-001"), ("rollback_change", "CHG-4520", "APR-002")]
+    assert state["attempts"][0]["outcome"]["correction"]["failed"] == ["restart_instance", "order-gateway-2"]
+    assert state["monitors"]["counts"]["critical"] == 0

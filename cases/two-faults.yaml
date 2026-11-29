@@ -1,0 +1,31 @@
+# Project case (not from the course): two independent faults on order-gateway at the same time.
+# A memory leak on order-gateway-2 raises latency; a configuration change on the gateway rejects some orders.
+# Restarting the instance fixes the latency but not the errors, so recovery is not verified; the one correction
+# must find the change from the logs and roll it back. Both faults are on a non-critical component, so first-line
+# may act on both. The change does not touch the links, so the runbook does not refuse the restart.
+id: two-faults
+title: A leaking gateway instance and a harmful gateway change at the same time
+seed: 41
+date: "2026-11-05"
+start_time: "10:40"
+warmup_ticks: 20
+background_log_lines: 40
+incident:
+  id: INC-3150
+  summary: "Alert latency_high on order-gateway. Members also report some orders rejected with HTTP 500."
+  alert: latency_high/order-gateway
+changes:
+  - change_id: CHG-4520
+    component: order-gateway
+    kind: config
+    description: "Order validation rules update (order-gateway)"
+    at: 8
+faults:
+  - {type: resource, at: 2, instance: order-gateway-2, resource: memory, start_value: 88, rate: 0.3}
+  - type: change
+    at: 8
+    change_id: CHG-4520
+    effects:
+      - {component: order-gateway, error_rate: 0.06, reason: "order validation rejected a valid order"}
+logs:
+  - {at: 8, component: order-gateway, instance: order-gateway-1, level: WARN, message: "WARN  order validation: rule set R-17 (CHG-4520) rejects orders with lot size above 10000"}
