@@ -2,6 +2,10 @@
 
 Course 2 final project, *Agentic AI: Da Arquitetura à Implementação*, common proposal (Meridian Exchange).
 
+The early version presented briefly in the course had two specialists, an investigator and a reviewer. A triage
+specialist was added at milestone 1 to correlate the sources, which the course's correlation cases need. See decision
+13 in [ARCHITECTURE.md](ARCHITECTURE.md#8-decisions-and-the-evidence-behind-them).
+
 ## Problem
 
 The Meridian Exchange's operators receive the same incident from several directions: a monitoring alert, an internal

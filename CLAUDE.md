@@ -254,7 +254,7 @@ What remains: the real-model evidence and the tag.
 
 - `faa0d21`:
   - the final README;
-  - docs/PROPOSAL, ARCHITECTURE (12 decisions with evidence, routing and fallback, monitors, session map),
+  - docs/PROPOSAL, ARCHITECTURE (13 decisions with evidence; 13 is why triage was added, routing and fallback, monitors, session map),
     EVALUATION (cases, per-case results by version, failures, limits), DEMO (10-minute script, commands run and
     outputs quoted).
 - `77cc96c`: the starter's docs and `evidence/fixture-baseline/` deleted (the user agreed).
