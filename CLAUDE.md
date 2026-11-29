@@ -262,6 +262,28 @@ What remains: the real-model evidence and the tag.
   - uv sync, 51 tests, the s03 demo, fixture 22/22, catalog review and compare all work;
   - `requirements.lock` installs with `--require-hashes` into a fresh venv, and the tests pass;
   - this machine lacks `python3.10-venv`, so plain `python -m venv` could not be tried.
+- `949bae8`: README limits corrected. Up to two actions in sequence through the correction, not "one per incident".
+
+## New case two-faults (29 November 2026, the user asked for it)
+
+- `0c1fa1c`:
+  - `cases/two-faults.yaml` and its check: a leak on order-gateway-2 plus CHG-4520 (6% errors, WARN line);
+  - the scripted test, both coordinations; 53 tests;
+  - no change under `incident_response/`;
+  - the fixture passes as is (restart, then not_recovered, then rollback, recovered).
+- `111bdc5`: evidence in `evidence/two-faults/`.
+  - gpt-4.1-mini scored 0/3 in each coordination ($0.11).
+  - The restart was right in 6/6, and the correction triggered in 6/6.
+  - The rollback was never proposed:
+    - in 5 runs the corrected investigator spent its 4 reads (`CORRECTION_BUDGET`) on the runbook or memory before
+      searching the logs;
+    - in 1 run it found the WARN line and still declined.
+  - All six escalated safely, with 0 critical alerts.
+- Possible fix, not done: withdraw the runbook and memory tools in a correction, or reserve reads for the change
+  branch. It would change the agent code after the final evaluation.
+- Report gap: `root_cause` keeps only the last attempt's cause.
+- `24264d2`: README, EVALUATION, DEMO and PROPOSAL updated. The evaluator now runs 23 cases; the evaluated suite stays
+  at 22.
 - **Remaining (plan step 5):**
   - the user reviews the AI-assistance wording;
   - tag `final`;
