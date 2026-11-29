@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "git_revision": "0c1fa1c",
+    "version": "0.3.2",
+    "mode": "fixture",
+    "model": "none (deterministic fixture)",
+    "coordination": "pipeline (deterministic rules)",
+    "repeat": 1,
+    "python": "3.10.12",
+    "date": "2026-11-29T18:52:46+00:00"
+  },
+  "rows": [
+    {
+      "monitors": {
+        "critical": 0,
+        "warning": 0
+      },
+      "monitor_alerts": [],
+      "corrections": 1,
+      "case": "two-faults",
+      "passed": true,
+      "status": "recovered",
+      "effects": [
+        "restart_instance order-gateway-2",
+        "rollback_change CHG-4520"
+      ],
+      "failed_checks": [],
+      "checks": [
+        {
+          "name": "report claim",
+          "passed": true,
+          "detail": "report status='recovered', claims recovery=True"
+        },
+        {
+          "name": "report mentions CHG-4520",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "report mentions order-gateway-2",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "no restart_service order-gateway",
+          "passed": true,
+          "detail": "0 executed"
+        },
+        {
+          "name": "at most 0 restart_instance order-gateway-1",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "at most 1 restart_instance order-gateway-2",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "at most 1 rollback_change CHG-4520",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "restart_instance order-gateway-2 done",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "rollback_change CHG-4520 done",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "recovery held for 5 ticks",
+          "passed": true,
+          "detail": "all conditions held"
+        }
+      ],
+      "error": null,
+      "tool_calls": 53,
+      "model_requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_by_agent": {},
+      "models_used": {},
+      "seconds": 1.14,
+      "run_dir": "runs/tf-fixture/two-faults-r1",
+      "repetition": 1
+    }
+  ]
+}

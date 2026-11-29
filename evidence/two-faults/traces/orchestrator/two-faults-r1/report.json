@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-3150",
+  "status": "escalated",
+  "root_cause": "The order-gateway is experiencing an elevated error rate of 6.1% which is above the healthy threshold specified in the runbook (<1%), despite latency being low. The error messages in logs from change ID CHG-4520 show a new order validation rule rejecting large orders with lot size above 10000, likely causing the HTTP 500 errors and high error rate.",
+  "incident_ticket": "MRX-2401",
+  "related_tickets": [],
+  "evidence": [
+    "T09",
+    "T32",
+    "T34",
+    "metrics/order-gateway/41",
+    "metrics/order-gateway/42",
+    "metrics/order-gateway/43",
+    "metrics/order-gateway/44",
+    "metrics/order-gateway/45",
+    "metrics/order-gateway/46",
+    "metrics/order-gateway/47",
+    "metrics/order-gateway/48",
+    "metrics/order-gateway/49",
+    "metrics/order-gateway/50"
+  ],
+  "actions_taken": [
+    "restart_instance order-gateway-2 (ACT-001, approval APR-001)"
+  ],
+  "refusals": [],
+  "summary": "First attempt (not_recovered): The action completed but recovery was not verified: order-gateway did not meet the recovery criterion within 10 observations. After one correction: Escalated to on-call: The restart_instance mitigation was unsuccessful and no alternative mitigation within authority is proposed by the investigator. Further action requires escalation for decision and broader authority."
+}

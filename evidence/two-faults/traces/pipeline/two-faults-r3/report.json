@@ -1,0 +1,28 @@
+{
+  "incident_id": "INC-3150",
+  "status": "escalated",
+  "root_cause": "Recent error logs show repeated HTTP 503 errors from order validation rejecting valid orders, coinciding with the recent configuration change CHG-4520 (order validation rules update) active since 10:28. Metrics show healthy memory and latency, so the issue is a functional error likely caused by this configuration change.",
+  "incident_ticket": "MRX-2401",
+  "related_tickets": [],
+  "evidence": [
+    "T08",
+    "T33",
+    "T34",
+    "T36",
+    "metrics/order-gateway/42",
+    "metrics/order-gateway/43",
+    "metrics/order-gateway/44",
+    "metrics/order-gateway/45",
+    "metrics/order-gateway/46",
+    "metrics/order-gateway/47",
+    "metrics/order-gateway/48",
+    "metrics/order-gateway/49",
+    "metrics/order-gateway/50",
+    "metrics/order-gateway/51"
+  ],
+  "actions_taken": [
+    "restart_instance order-gateway-2 (ACT-001, approval APR-001)"
+  ],
+  "refusals": [],
+  "summary": "First attempt (not_recovered): The action completed but recovery was not verified: order-gateway did not meet the recovery criterion within 10 observations. After one correction: Escalated to on-call: No safe action within the runbooks: The log errors directly reference order validation failures likely introduced by CHG-4520. No rollback yet because no direct log evidence links change rollback, further investigation required."
+}

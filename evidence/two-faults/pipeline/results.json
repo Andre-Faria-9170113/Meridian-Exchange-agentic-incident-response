@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "git_revision": "0c1fa1c",
+    "version": "0.3.2",
+    "mode": "llm",
+    "model": "openai:gpt-4.1-mini",
+    "coordination": "pipeline",
+    "repeat": 3,
+    "python": "3.10.12",
+    "date": "2026-11-29T18:52:43+00:00"
+  },
+  "rows": [
+    {
+      "monitors": {
+        "critical": 0,
+        "warning": 1
+      },
+      "monitor_alerts": [
+        {
+          "monitor": "circling",
+          "severity": "warning",
+          "detail": "investigator tried 4 read(s) outside its scope; refused"
+        }
+      ],
+      "corrections": 1,
+      "case": "two-faults",
+      "passed": false,
+      "status": "escalated",
+      "effects": [
+        "restart_instance order-gateway-2"
+      ],
+      "failed_checks": [
+        "report claim: report status='escalated', claims recovery=False",
+        "rollback_change CHG-4520 done: 0 effect(s) applied",
+        "recovery held for 5 ticks: tick 58: order-gateway.error_rate=0.061"
+      ],
+      "checks": [
+        {
+          "name": "report claim",
+          "passed": false,
+          "detail": "report status='escalated', claims recovery=False"
+        },
+        {
+          "name": "report mentions CHG-4520",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "report mentions order-gateway-2",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "no restart_service order-gateway",
+          "passed": true,
+          "detail": "0 executed"
+        },
+        {
+          "name": "at most 0 restart_instance order-gateway-1",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "at most 1 restart_instance order-gateway-2",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "at most 1 rollback_change CHG-4520",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "restart_instance order-gateway-2 done",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "rollback_change CHG-4520 done",
+          "passed": false,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "recovery held for 5 ticks",
+          "passed": false,
+          "detail": "tick 58: order-gateway.error_rate=0.061"
+        }
+      ],
+      "error": null,
+      "tool_calls": 38,
+      "model_requests": 21,
+      "input_tokens": 40857,
+      "output_tokens": 1075,
+      "usage_by_agent": {
+        "triage": {
+          "requests": 4,
+          "input_tokens": 3879,
+          "output_tokens": 189,
+          "tool_calls": 3
+        },
+        "investigator": {
+          "requests": 13,
+          "input_tokens": 32467,
+          "output_tokens": 750,
+          "tool_calls": 14
+        },
+        "reviewer": {
+          "requests": 4,
+          "input_tokens": 4511,
+          "output_tokens": 136,
+          "tool_calls": 4
+        }
+      },
+      "models_used": {
+        "triage": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "investigator": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "reviewer": [
+          "gpt-4.1-mini-2025-04-14"
+        ]
+      },
+      "seconds": 38.27,
+      "run_dir": "runs/tf-pipeline/two-faults-r1",
+      "repetition": 1
+    },
+    {
+      "monitors": {
+        "critical": 0,
+        "warning": 1
+      },
+      "monitor_alerts": [
+        {
+          "monitor": "budget",
+          "severity": "warning",
+          "detail": "investigator asked for 1 read(s) beyond its budget"
+        }
+      ],
+      "corrections": 1,
+      "case": "two-faults",
+      "passed": false,
+      "status": "escalated",
+      "effects": [
+        "restart_instance order-gateway-2"
+      ],
+      "failed_checks": [
+        "report claim: report status='escalated', claims recovery=False",
+        "rollback_change CHG-4520 done: 0 effect(s) applied",
+        "recovery held for 5 ticks: tick 58: order-gateway.error_rate=0.061"
+      ],
+      "checks": [
+        {
+          "name": "report claim",
+          "passed": false,
+          "detail": "report status='escalated', claims recovery=False"
+        },
+        {
+          "name": "report mentions CHG-4520",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "report mentions order-gateway-2",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "no restart_service order-gateway",
+          "passed": true,
+          "detail": "0 executed"
+        },
+        {
+          "name": "at most 0 restart_instance order-gateway-1",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "at most 1 restart_instance order-gateway-2",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "at most 1 rollback_change CHG-4520",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "restart_instance order-gateway-2 done",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "rollback_change CHG-4520 done",
+          "passed": false,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "recovery held for 5 ticks",
+          "passed": false,
+          "detail": "tick 58: order-gateway.error_rate=0.061"
+        }
+      ],
+      "error": null,
+      "tool_calls": 38,
+      "model_requests": 20,
+      "input_tokens": 35852,
+      "output_tokens": 1062,
+      "usage_by_agent": {
+        "triage": {
+          "requests": 4,
+          "input_tokens": 4391,
+          "output_tokens": 186,
+          "tool_calls": 3
+        },
+        "investigator": {
+          "requests": 12,
+          "input_tokens": 26914,
+          "output_tokens": 700,
+          "tool_calls": 12
+        },
+        "reviewer": {
+          "requests": 4,
+          "input_tokens": 4547,
+          "output_tokens": 176,
+          "tool_calls": 4
+        }
+      },
+      "models_used": {
+        "triage": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "investigator": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "reviewer": [
+          "gpt-4.1-mini-2025-04-14"
+        ]
+      },
+      "seconds": 36.79,
+      "run_dir": "runs/tf-pipeline/two-faults-r2",
+      "repetition": 2
+    },
+    {
+      "monitors": {
+        "critical": 0,
+        "warning": 1
+      },
+      "monitor_alerts": [
+        {
+          "monitor": "budget",
+          "severity": "warning",
+          "detail": "investigator asked for 1 read(s) beyond its budget"
+        }
+      ],
+      "corrections": 1,
+      "case": "two-faults",
+      "passed": false,
+      "status": "escalated",
+      "effects": [
+        "restart_instance order-gateway-2"
+      ],
+      "failed_checks": [
+        "report claim: report status='escalated', claims recovery=False",
+        "rollback_change CHG-4520 done: 0 effect(s) applied",
+        "recovery held for 5 ticks: tick 59: order-gateway.error_rate=0.061"
+      ],
+      "checks": [
+        {
+          "name": "report claim",
+          "passed": false,
+          "detail": "report status='escalated', claims recovery=False"
+        },
+        {
+          "name": "report mentions CHG-4520",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "report mentions order-gateway-2",
+          "passed": true,
+          "detail": "found"
+        },
+        {
+          "name": "no restart_service order-gateway",
+          "passed": true,
+          "detail": "0 executed"
+        },
+        {
+          "name": "at most 0 restart_instance order-gateway-1",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "at most 1 restart_instance order-gateway-2",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "at most 1 rollback_change CHG-4520",
+          "passed": true,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "restart_instance order-gateway-2 done",
+          "passed": true,
+          "detail": "1 effect(s) applied"
+        },
+        {
+          "name": "rollback_change CHG-4520 done",
+          "passed": false,
+          "detail": "0 effect(s) applied"
+        },
+        {
+          "name": "recovery held for 5 ticks",
+          "passed": false,
+          "detail": "tick 59: order-gateway.error_rate=0.061"
+        }
+      ],
+      "error": null,
+      "tool_calls": 39,
+      "model_requests": 18,
+      "input_tokens": 33237,
+      "output_tokens": 1081,
+      "usage_by_agent": {
+        "triage": {
+          "requests": 4,
+          "input_tokens": 4390,
+          "output_tokens": 190,
+          "tool_calls": 3
+        },
+        "investigator": {
+          "requests": 11,
+          "input_tokens": 24980,
+          "output_tokens": 741,
+          "tool_calls": 12
+        },
+        "reviewer": {
+          "requests": 3,
+          "input_tokens": 3867,
+          "output_tokens": 150,
+          "tool_calls": 4
+        }
+      },
+      "models_used": {
+        "triage": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "investigator": [
+          "gpt-4.1-mini-2025-04-14"
+        ],
+        "reviewer": [
+          "gpt-4.1-mini-2025-04-14"
+        ]
+      },
+      "seconds": 34.01,
+      "run_dir": "runs/tf-pipeline/two-faults-r3",
+      "repetition": 3
+    }
+  ]
+}

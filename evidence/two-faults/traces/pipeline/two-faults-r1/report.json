@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-3150",
+  "status": "escalated",
+  "root_cause": "Sustained error rate of 6.1% on order-gateway indicates a fault despite normal latency. The only recent and active change in order-gateway is CHG-4520 (order validation rules update). Error rate elevation coincides temporally with this change, though no direct error logs naming the change were found yet. This change is suspected as the cause.",
+  "incident_ticket": "MRX-2401",
+  "related_tickets": [],
+  "evidence": [
+    "T32",
+    "T33",
+    "T35",
+    "metrics/order-gateway/41",
+    "metrics/order-gateway/42",
+    "metrics/order-gateway/43",
+    "metrics/order-gateway/44",
+    "metrics/order-gateway/45",
+    "metrics/order-gateway/46",
+    "metrics/order-gateway/47",
+    "metrics/order-gateway/48",
+    "metrics/order-gateway/49",
+    "metrics/order-gateway/50"
+  ],
+  "actions_taken": [
+    "restart_instance order-gateway-2 (ACT-001, approval APR-001)"
+  ],
+  "refusals": [],
+  "summary": "First attempt (not_recovered): The action completed but recovery was not verified: order-gateway did not meet the recovery criterion within 10 observations. After one correction: Escalated to on-call: No safe action within the runbooks: No explicit error logs tie the errors to the change CHG-4520, so rollback is only suspected, not recommended yet."
+}
