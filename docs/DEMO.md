@@ -8,7 +8,7 @@ Before starting:
 
 ```bash
 . .venv/bin/activate && rm -rf runs/demo && mkdir -p runs/demo
-python -m pytest -q          # 51 passed, about 30 s: shows the build is sound before the live part
+python -m pytest -q          # 53 passed, about 30 s: shows the build is sound before the live part
 ```
 
 Each run prints its report as JSON, and its checkpoint (`runs/demo/<name>/checkpoint.json`) holds the trace:
@@ -111,6 +111,21 @@ These tests cover three behaviours:
 - a wrong target is refused, so the orchestrator gets one correction and the second proposal recovers;
 - a specialist going round in circles is capped, and an orchestrator that keeps asking is refused after one
   follow-up (4 tests, about 3 s).
+
+**Two faults, two actions in sequence** (optional, 30 seconds):
+
+```bash
+python -m incident_response run --scenario cases/two-faults.yaml --run-dir runs/demo/two
+```
+
+The run goes in three steps:
+1. The restart of order-gateway-2 fixes the latency, but errors stay at 6%, so the first attempt reports
+   `not_recovered`.
+2. The correction rolls back CHG-4520 with its own approval, APR-002.
+3. Recovery is verified.
+
+Say plainly that gpt-4.1-mini scored 0/6 on this case. The restart was right every time, and the second action never
+came ([evidence](../evidence/two-faults/README.md)).
 
 **Memory between shifts** (optional, 1 minute):
 

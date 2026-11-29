@@ -36,7 +36,7 @@ Requires Python 3.10 and [uv](https://docs.astral.sh/uv/). Tested on Linux. Depe
 git clone https://github.com/Andre-Faria-9170113/Meridian-Exchange-agentic-incident-response.git
 cd Meridian-Exchange-agentic-incident-response
 uv sync --frozen --python 3.10 && . .venv/bin/activate
-python -m pytest -q          # 51 behavioural tests, no network, about 30 s
+python -m pytest -q          # 53 behavioural tests, no network, about 30 s
 
 # Without uv: requirements.lock is exported from uv.lock (same versions, with hashes)
 #   python3.10 -m venv .venv && . .venv/bin/activate && pip install -r requirements.lock
@@ -126,6 +126,12 @@ starts from the same initial state, except the ordered day-1/day-2 memory sequen
 - The fixture's 22/22 shows that the plumbing works. Its rules were written knowing the public cases, so **it is not an
   agent result**.
 
+A third project case, `two-faults`, was added after the final evaluation. It is a leaking instance plus a harmful
+change, and needs a restart and then a rollback through the correction. It passes with the fixture and with a scripted
+model under both coordinations. With gpt-4.1-mini it scores 0/6: the restart is right every time, but the correction
+never proposes the rollback, and every run escalates safely
+([evidence](evidence/two-faults/README.md)).
+
 Details are in [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Architecture in brief
@@ -179,8 +185,10 @@ The full picture, with the decisions and their evidence, is in [docs/ARCHITECTUR
   - Each attempt proposes one action. If it is refused, or recovery is not verified, one correction may propose a
     different one. An incident therefore gets at most two actions, in sequence.
   - An incident that needs more is escalated.
-  - No public case needs two actions, and no test applies two in one run: the path after an unverified recovery is
-    tested only up to its escalation.
+  - The two-action path is tested with the fixture and a scripted model (`two-faults`). With gpt-4.1-mini the
+    second action never happens: the corrected investigator spends its 4 reads before reaching the logs, or declines
+    the rollback.
+  - The report's `root_cause` keeps only the last attempt's cause; the first appears in the actions and the summary.
 - The fallback model is tested with a scripted outage only. Crash and resume are tested in code and in the demo, not
   in the repeated evaluations.
 - The simulator, executor, approvals and tickets are local and synthetic.

@@ -87,4 +87,6 @@ cover:
 - memory across two shifts;
 - tool catalog changes and lost permissions.
 
+A later project case, `two-faults`, needs a restart and then a rollback through the correction.
+
 See [EVALUATION.md](EVALUATION.md) for the results.
