@@ -175,7 +175,12 @@ The full picture, with the decisions and their evidence, is in [docs/ARCHITECTUR
   - s02-hidden-config-change: often over the 40k token budget.
 
   All three end in a safe escalation. Prompts were not tuned for these public cases.
-- Two mitigations (restart one instance, roll back one change), one action per incident, at most one correction.
+- Two kinds of action: restart one gateway instance, or roll back one change.
+  - Each attempt proposes one action. If it is refused, or recovery is not verified, one correction may propose a
+    different one. An incident therefore gets at most two actions, in sequence.
+  - An incident that needs more is escalated.
+  - No public case needs two actions, and no test applies two in one run: the path after an unverified recovery is
+    tested only up to its escalation.
 - The fallback model is tested with a scripted outage only. Crash and resume are tested in code and in the demo, not
   in the repeated evaluations.
 - The simulator, executor, approvals and tickets are local and synthetic.
