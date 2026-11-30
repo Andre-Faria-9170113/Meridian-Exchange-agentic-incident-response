@@ -213,6 +213,7 @@ The full picture, with the decisions and their evidence, is in [docs/ARCHITECTUR
   - the evaluator;
   - the agent layer and the code of all three milestones;
   - the tests;
+  - the `two-faults` case and its check (the other two project cases came with the starter);
   - the evidence READMEs and these documents.
 
   It also ran the evaluations. The student set the plan and decided between the options proposed. The student also
