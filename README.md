@@ -204,6 +204,7 @@ The full picture, with the decisions and their evidence, is in [docs/ARCHITECTUR
 | `milestone-3` | 24/7 incident response centre: correction loop, crash and resume, approval validity, monitors, routing and fallback (sessions 7–9) |
 | `milestone-3.1` | Corrections from the earlier finding, no circling; evaluation |
 | `milestone-3.2` | Fixes found in the 3.1 traces; final evaluation |
+| `final` | Submission: the `milestone-3.2` code plus the `two-faults` case, the docs and the evidence |
 
 ## AI assistance
 

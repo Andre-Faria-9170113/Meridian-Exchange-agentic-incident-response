@@ -284,10 +284,10 @@ What remains: the real-model evidence and the tag.
 - Report gap: `root_cause` keeps only the last attempt's cause.
 - `24264d2`: README, EVALUATION, DEMO and PROPOSAL updated. The evaluator now runs 23 cases; the evaluated suite stays
   at 22.
-- **Remaining (plan step 5):**
-  - the user reviews the AI-assistance wording;
-  - tag `final`;
-  - the user pushes and checks the repository while signed out.
+- The AI-assistance wording was approved by the user (1 December), with the `two-faults` attribution added.
+- Tag `final` (1 December), first on `bc718d2`. It was moved, at the user's request, to the commit that adds its own
+  row to the README's Versions table, and force-pushed by the user.
+- Remaining: the user checks the repository while signed out.
 
 ## Plan (in order)
 
